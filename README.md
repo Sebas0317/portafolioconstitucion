@@ -1,92 +1,95 @@
-# Political Constitution — Academic Portfolio
+<div align="center">
 
-An interactive static site documenting the *Political Constitution of Colombia* course at Universidad del Tolima IDEAD. Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build step.
+# Portafolio Académico — Constitución Política de Colombia
 
-## Project Structure
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?logo=vercel&logoColor=white)](https://portafoliosandovaljuancons.vercel.app)
+[![HTML5](https://img.shields.io/badge/HTML5-Semantic-E34F26?logo=html5&logoColor=white)](index.html)
+[![CSS3](https://img.shields.io/badge/CSS3-Custom_Properties-1572B6?logo=css3&logoColor=white)](css/style.css)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla_ES6+-F7DF1E?logo=javascript&logoColor=black)](js/layout.js)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
 
-```
-Blog/
-├── index.html                    # Home page (hero, featured articles, "Sabías que...")
-├── preguntas-generadoras.html    # Generator questions page
-├── temas-unidad.html             # Thematic units overview
-├── unidad.html                   # Individual unit detail (?u=1..5)
-├── assets/                       # Images (moved from root)
-│   ├── ut.png
-│   ├── politica.jpg
-│   ├── estado.jpg
-│   ├── constitucionalismo.jpeg
-│   ├── democracia.jpg
-│   └── participacion.jpg
-├── content/                      # Markdown-like content files
+**Sitio web interactivo sin dependencias para el curso de *Constitución Política de Colombia* — Universidad del Tolima (IDEAD, Ingeniería de Sistemas).**
+
+**[Ver Sitio en Vivo](https://portafoliosandovaljuancons.vercel.app)** · [Características](#-características) · [Estructura](#-estructura-del-proyecto) · [Uso Local](#-uso-local)
+
+</div>
+
+---
+
+## 📖 Descripción
+
+Portafolio digital construido con **HTML5, CSS3 y JavaScript puro (sin frameworks ni paso de compilación)** para organizar y presentar las unidades temáticas, preguntas generadoras y cápsulas informativas del curso de Constitución Política de Colombia.
+
+El contenido académico vive en archivos de texto plano (`content/*.txt`) con formato ligero tipo Markdown, permitiendo actualizar textos sin tocar el código HTML ni JS.
+
+---
+
+## ✨ Características
+
+- **Tema claro / oscuro** con detección de preferencia del sistema y persistencia en `localStorage`.
+- **Diseño responsive** con navegación móvil dedicada, grids fluidos y cero dependencias externas de CSS.
+- **Tabla de contenidos automática (TOC)** generada desde los encabezados del contenido con resaltado de sección activa.
+- **Barra de progreso de lectura** fija en la parte superior de los artículos.
+- **Enlaces de anclaje (`#`)** en cada sección para compartir enlaces directos.
+- **Lightbox interactivo** para visualizar imágenes de las unidades en pantalla completa.
+- **Animaciones *scroll reveal*** usando `IntersectionObserver` y botón flotante para volver arriba.
+
+---
+
+## 📂 Estructura del Proyecto
+
+```text
+portafolioconstitucion/
+├── index.html                    # Página de inicio (hero, artículos destacados y "Sabías que...")
+├── preguntas-generadoras.html    # Preguntas generadoras con TOC y barra de progreso
+├── temas-unidad.html             # Catálogo de unidades temáticas
+├── unidad.html                   # Detalle individual por unidad (?u=1..5)
+├── assets/                       # Imágenes de portada y recursos gráficos
+├── content/                      # Contenido desacoplado en texto plano
 │   ├── preguntas_generadoras.txt
 │   ├── sabias.txt
 │   └── temas_tutoria.txt
 ├── css/
-│   └── style.css                 # 1690 lines of responsive CSS with dark/light themes
+│   └── style.css                 # Sistema de diseño responsive con variables CSS
 ├── js/
-│   ├── layout.js                 # Shared sidebar, footer, mobile nav, scroll reveal, lightbox
-│   ├── theme.js                  # Dark/light mode toggle (localStorage)
-│   ├── home.js                   # Home page hero + "Sabías que..." renderer
-│   ├── preguntas.js              # Generator questions parser + TOC + progress bar
-│   ├── temas-unidad.js           # Unit cards grid (fetches & parses content/temas_tutoria.txt)
-│   └── unidad.js                 # Single unit detail page with TOC, anchor links, progress bar
-├── .gitignore
+│   ├── layout.js                 # Sidebar, footer, navegación móvil, scroll reveal y lightbox
+│   ├── theme.js                  # Selector de tema claro/oscuro
+│   ├── home.js                   # Renderizado de portada y cápsulas "Sabías que..."
+│   ├── preguntas.js              # Parser de preguntas generadoras y TOC
+│   ├── temas-unidad.js           # Tarjetas de unidades temáticas
+│   └── unidad.js                 # Vista de detalle por unidad
+├── LICENSE
 └── README.md
 ```
 
-## Problems Found & Solutions
+---
 
-### 1. Unorganized assets
-**Problem:** All images (`ut.png`, `politica.jpg`, `estado.jpg`, etc.) lived in the project root, cluttering the directory. An `assets/` folder existed but was completely empty.
+## 🚀 Uso Local
 
-**Solution:** Moved all image files into `assets/` and updated every `src` reference across the 4 HTML files and 2 JS files (`home.js`, `temas-unidad.js`, `unidad.js`). The directory is now properly organized.
-
-### 2. No project documentation
-**Problem:** The repository had no README, making it hard for anyone (including the author) to understand the project structure, purpose, or how to run it.
-
-**Solution:** Created this README documenting architecture, setup, and design decisions.
-
-### 3. Messy `.gitignore`
-**Problem:** Contained a stale `GEMINI.md` entry left over from the AI-assisted development process, with no comments explaining what the entries were for.
-
-**Solution:** Cleaned up the file, removed the transient entry, and added section comments for clarity.
-
-### 4. Duplicate HTML boilerplate
-**Problem:** All 4 HTML pages share nearly identical `<head>`, `<header>`, `<footer>`, theme toggle, and navigation markup. Any change (e.g., adding a nav link) requires editing all 4 files.
-
-**Solution:** This is a known trade-off for a zero-dependency static site. We kept the duplication in favor of simplicity — no build tools, no templates, no server-side includes. The JS files handle all dynamic content, so structural changes remain manageable.
-
-### 5. Hardcoded image paths in multiple locations
-**Problem:** Image paths were duplicated across JS files (`temas-unidad.js` and `unidad.js` both had the same `unitImages` map).
-
-**Solution:** Both files now reference the correct `assets/` paths. This duplication is minimal (5 entries × 2 files) and acceptable for a project this size.
-
-## Features
-
-- **Dark/light theme** with system preference detection via `localStorage`
-- **Responsive design** — mobile nav toggle, fluid grids, no external CSS framework
-- **Scroll reveal** — IntersectionObserver-based fade-in animations
-- **Reading progress bar** — sticky bar at the top of article pages
-- **Table of Contents** — auto-generated from markdown headings with active-section highlighting
-- **Anchor links** — click the `#` next to any heading to copy a direct link
-- **Lightbox** — click unit images to view full-screen
-- **Back to top** — floating button appears after scrolling down
-
-## How to Use
-
-No build step is required. Open any `.html` file directly in a browser, or serve the directory with any static file server:
+No requiere instalación de paquetes ni build. Sirve el directorio con cualquier servidor estático local (necesario para las llamadas `fetch` a `content/*.txt`):
 
 ```bash
+git clone https://github.com/Sebas0317/portafolioconstitucion.git
+cd portafolioconstitucion
+
 npx serve .
-# or
+# o con Python:
 python -m http.server 8080
 ```
 
-The content lives in `content/*.txt` files using a simple markdown-like format. Edit those to update the course material without touching HTML or JS.
+---
 
-## Tech Stack
+## 🛠️ Stack Tecnológico
 
-- **HTML5** — semantic markup with `picture`-free images
-- **CSS3** — CSS custom properties (theming), Grid, Flexbox, IntersectionObserver, `content-visibility`
-- **Vanilla JS (ES6+)** — `fetch`, `async/await`, `IntersectionObserver`, `MutationObserver`, `localStorage`
-- **Google Fonts** — Inter (loaded with `preconnect` + `preload` + `media="print"` non-blocking pattern)
+- **HTML5:** Estructura semántica multipágina
+- **CSS3:** Custom Properties (temas), Grid, Flexbox y `content-visibility`
+- **JavaScript (ES6+):** `fetch`, `async/await`, `IntersectionObserver`, `MutationObserver` y `localStorage`
+- **Tipografía:** Google Fonts (*Inter*) con carga no bloqueante
+- **Despliegue:** [Vercel](https://portafoliosandovaljuancons.vercel.app)
+
+---
+
+## 👨‍💻 Autor y Licencia
+
+**Juan Sebastián Sandoval** ([@Sebas0317](https://github.com/Sebas0317)) — Bogotá, Colombia.  
+Distribuido bajo la [Licencia MIT](LICENSE).
